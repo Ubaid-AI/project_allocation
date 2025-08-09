@@ -43,6 +43,10 @@ app_license = "mit"
 # page_js = {"page" : "public/js/file.js"}
 
 # include js in doctype views
+doctype_js = {
+    "Journal Entry": "public/js/journal_entry.js",
+    "Purchase Invoice": "public/js/purchase_invoice.js"
+}
 # doctype_js = {"doctype" : "public/js/doctype.js"}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
@@ -136,6 +140,28 @@ app_license = "mit"
 # Document Events
 # ---------------
 # Hook on document methods and events
+# In project_allocation/project_allocation/hooks.py
+
+doc_events = {
+    "Journal Entry": {
+        "before_save": "project_allocation.projects.utils.allocate_costs_in_transaction",
+        "before_submit": "project_allocation.projects.utils.validate_allocated_amounts"
+    },
+    "Purchase Invoice": {
+        "before_save": "project_allocation.projects.utils.allocate_costs_in_transaction",
+        "before_submit": "project_allocation.projects.utils.validate_allocated_amounts"
+    },
+    "Expense Claim": {
+        "before_save": "project_allocation.projects.utils.allocate_costs_in_transaction",
+        "before_submit": "project_allocation.projects.utils.validate_allocated_amounts"
+    }
+}
+
+doctype_js = {
+    "Journal Entry": "public/js/journal_entry.js",
+    "Purchase Invoice": "public/js/purchase_invoice.js",
+    "Department Cost Allocation": "public/js/department_cost_allocation.js"
+}
 
 # doc_events = {
 # 	"*": {
